@@ -371,6 +371,7 @@
               "imageUrl": "p60fixture:event/gala",
               "onSale": true,
               "soldOut": false,
+              "statusLabel": "From £25.00",
               "priceFrom": 25,
               "currency": "GBP",
               "detailHref": "/events?event=22222222-2222-2222-2222-222222222222"
@@ -387,6 +388,7 @@
               "imageUrl": "p60fixture:event/harvest",
               "onSale": true,
               "soldOut": false,
+              "statusLabel": "From £12.50",
               "priceFrom": 12.5,
               "currency": "GBP",
               "detailHref": "/events?event=44444444-4444-4444-4444-444444444444"
@@ -403,6 +405,7 @@
               "imageUrl": "p60fixture:event/welcome",
               "onSale": true,
               "soldOut": false,
+              "statusLabel": "Free",
               "priceFrom": null,
               "currency": null,
               "detailHref": "/events?event=55555555-5555-5555-5555-555555555555"
@@ -419,6 +422,7 @@
               "imageUrl": null,
               "onSale": true,
               "soldOut": false,
+              "statusLabel": "No booking needed",
               "priceFrom": null,
               "currency": null,
               "detailHref": "/events?event=66666666-6666-6666-6666-666666666666"
@@ -435,6 +439,7 @@
               "imageUrl": null,
               "onSale": true,
               "soldOut": false,
+              "statusLabel": "No booking needed",
               "priceFrom": null,
               "currency": null,
               "detailHref": "/events?event=77777777-7777-7777-7777-777777777777"
@@ -451,6 +456,7 @@
               "imageUrl": "p60fixture:event/winterfair",
               "onSale": true,
               "soldOut": true,
+              "statusLabel": "Sold out",
               "priceFrom": 0,
               "currency": "GBP",
               "detailHref": "/events?event=88888888-8888-8888-8888-888888888888"
@@ -1190,6 +1196,7 @@
               "imageUrl": "p60fixture:event/gala",
               "onSale": true,
               "soldOut": false,
+              "statusLabel": "From £25.00",
               "priceFrom": 25,
               "currency": "GBP",
               "detailHref": "/events?event=22222222-2222-2222-2222-222222222222"
@@ -1206,6 +1213,7 @@
               "imageUrl": "p60fixture:event/harvest",
               "onSale": true,
               "soldOut": false,
+              "statusLabel": "From £12.50",
               "priceFrom": 12.5,
               "currency": "GBP",
               "detailHref": "/events?event=44444444-4444-4444-4444-444444444444"
@@ -1222,6 +1230,7 @@
               "imageUrl": "p60fixture:event/welcome",
               "onSale": true,
               "soldOut": false,
+              "statusLabel": "Free",
               "priceFrom": null,
               "currency": null,
               "detailHref": "/events?event=55555555-5555-5555-5555-555555555555"
@@ -1238,6 +1247,7 @@
               "imageUrl": null,
               "onSale": true,
               "soldOut": false,
+              "statusLabel": "No booking needed",
               "priceFrom": null,
               "currency": null,
               "detailHref": "/events?event=66666666-6666-6666-6666-666666666666"
@@ -1254,6 +1264,7 @@
               "imageUrl": null,
               "onSale": true,
               "soldOut": false,
+              "statusLabel": "No booking needed",
               "priceFrom": null,
               "currency": null,
               "detailHref": "/events?event=77777777-7777-7777-7777-777777777777"
@@ -1270,6 +1281,7 @@
               "imageUrl": "p60fixture:event/winterfair",
               "onSale": true,
               "soldOut": true,
+              "statusLabel": "Sold out",
               "priceFrom": 0,
               "currency": "GBP",
               "detailHref": "/events?event=88888888-8888-8888-8888-888888888888"

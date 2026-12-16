@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.8.0
+
+### Events
+
+- Event cards can show the booking status supplied by the site, including price labels.
+  The preview supports localised status text and keeps the formatted price intact.
+- Event previews match the platform's shared styles and use “Event details” for the details link.
+- The booking status field is optional. Existing templates can continue to render without it.
+
 ## 1.7.0
 
 ### Changed
