@@ -21,6 +21,9 @@ const arabic = Object.freeze({
   'Support this campaign': 'ادعم هذه الحملة', 'Online': 'عبر الإنترنت',
   'Tickets not on sale': 'التذاكر غير متاحة للبيع', 'Sold out': 'اكتمل العدد',
   'Free': 'مجاناً', 'From': 'من', 'Registration': 'التسجيل', 'Tickets': 'تذاكر',
+  'No booking needed': 'لا يلزم الحجز', 'Free tickets available': 'تتوفر تذاكر مجانية',
+  'Booking not yet open': 'لم يُفتح الحجز بعد', 'Booking closed': 'أُغلق الحجز',
+  'Booking unavailable': 'الحجز غير متاح', 'Cancelled': 'أُلغيت الفعالية', 'View ticket details': 'عرض تفاصيل التذكرة',
   'Get tickets': 'احجز تذكرتك', 'Book a place': 'احجز مكانك',
   'Download': 'تنزيل', 'Read document': 'اقرأ المستند', 'View document': 'عرض المستند',
   'All articles': 'جميع الأخبار', 'All events': 'جميع الفعاليات', 'All courses': 'جميع الدورات',
@@ -50,6 +53,14 @@ const language = value => typeof value === 'string' && value.length <= 35
 export function templateMessage(message, locale) {
   if (typeof message !== 'string') return '';
   return language(locale) === 'ar' && Object.hasOwn(arabic, message) ? arabic[message] : message;
+}
+
+// Event cards share one label. Keep its exact formatted price when translating a variable-price label.
+export function localizedEventStatus(label, locale) {
+  if (typeof label === 'string' && label.startsWith('From ')) {
+    return templateMessage('From', locale) + label.slice('From'.length);
+  }
+  return templateMessage(label, locale);
 }
 
 const formatters = new Map();

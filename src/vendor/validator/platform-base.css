@@ -158,6 +158,7 @@ input, button, textarea, select {
   font: inherit;
 }
 
+.event-checkout label > select,
 input {
   width: 100%;
   border-radius: 12px;
@@ -176,6 +177,14 @@ input:focus {
   outline: none;
   border-color: var(--primary);
   box-shadow: 0 0 0 0.2rem var(--primary-soft);
+}
+
+.event-checkout label > select {
+  min-height: max(2.75rem, calc(1lh + 1.7rem + 2px));
+}
+.event-checkout label > select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 /* ---------- layout shell ---------- */
@@ -2669,126 +2678,74 @@ html:has(.donation-giftaid-dialog[open]) { overflow: hidden; }
 }
 
 /* --- Events (public) --- */
-.event-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.5rem;
-}
-.event-card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line-strong);
-  border-radius: 16px;
-  overflow: hidden;
-  background: #fff;
-  text-decoration: none;
-  color: inherit;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.event-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-}
-.event-card-image {
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
-}
-.event-card-image-placeholder {
-  display: grid;
-  place-items: center;
-  /* Same fallback-tint convention as course cards, see .course-card-tint. */
-  background: var(--media-tint, hsl(210 34% 33%));
-}
-.event-card-image-placeholder span {
-  font-size: 3rem;
-  font-weight: 800;
-  color: rgb(255 255 255 / 0.35);
-}
-.event-card-body {
-  padding: 1rem 1.1rem 1.2rem;
-  display: grid;
-  gap: 0.4rem;
-}
-.event-card-mode {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--primary-strong);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-.event-card-body h2 {
-  margin: 0;
-  font-size: 1.15rem;
-}
-.event-card-when {
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin: 0;
-}
-.event-card-btn {
-  margin-top: 0.5rem;
-  align-self: start;
-}
+.event-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+@media (min-width: 600px) { .event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .event-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.event-card { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.event-card:hover { border-color: var(--primary); }
+.event-card:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.event-picture { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+.event-picture-media { width: 100%; height: 100%; display: grid; place-items: center; background: var(--media-tint); }
+.event-picture-media img { width: 100%; height: 100%; object-fit: cover; }
+.event-picture-media > span { font-size: 3.5rem; font-weight: 750; color: var(--surface); opacity: .8; }
+.event-picture-media.dimmed { filter: brightness(.57); }
+.event-date-badge, .event-sale-badge { display: inline-grid; background: var(--surface); color: var(--ink); border-radius: var(--radius-sm); font-weight: 650; }
+.event-date-badge { position: absolute; inset: .75rem auto auto .75rem; padding: .45rem .7rem; min-width: 3rem; text-align: center; font-size: .8rem; line-height: 1.15; }
+.event-date-badge strong { font-size: 1.35rem; }
+.event-sale-badge { padding: .3rem .65rem; font-size: .9rem; }
+.event-picture > .event-sale-badge { position: absolute; inset: auto auto .75rem .75rem; }
+.event-sale-badge.course-card-soldout { color: color-mix(in srgb, var(--ink) 72%, var(--danger)); background: color-mix(in srgb, var(--danger) 9%, var(--surface)); }
+.event-few { background: color-mix(in srgb, var(--primary) 10%, var(--surface)); color: var(--ink); }
+.event-card-body { flex: 1; display: flex; flex-direction: column; gap: .4rem; padding: 1rem; }
+.event-card-body h2 { margin: 0; font-size: 1.25rem; }
+.event-card-body p { margin: 0; }
+.event-card-summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); }
+.event-card-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; border-top: 1px solid var(--line); padding-top: .65rem; margin-top: auto; }
+.event-card-foot span { color: var(--primary-strong); text-decoration: underline; }
+.carousel-slide:has(.event-picture) .carousel-caption { position: static; background: var(--surface); color: var(--ink); }
+.carousel-slide .event-picture { max-height: 340px; }
 
-/* .event-detail carries NO max-width, page bodies fill var(--container) (the standing
-   full-width rule; the 760px reading measure was removed 2026-07-24, as on courses). */
-.event-detail-image {
-  width: 100%;
-  max-height: 360px;
-  object-fit: cover;
-  border-radius: 16px;
-  margin: 0.5rem 0 1rem;
-}
-.event-detail-meta {
-  color: var(--muted);
-  line-height: 1.5;
-}
-.event-detail-desc {
-  white-space: pre-line;
-  line-height: 1.7;
-  font-size: 1.05rem;
-}
-.event-tags {
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-  margin: 0.25rem 0 0.75rem;
-}
-.event-tag {
-  font-size: 0.75rem;
-  background: var(--primary-soft);
-  color: var(--primary-strong);
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-}
-.event-schedule {
-  margin: 1.5rem 0;
-}
-.event-schedule h2 {
-  margin-bottom: 0.5rem;
-  font-size: 1.3rem;
-}
-.event-schedule ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.4rem;
-}
-.event-schedule li {
-  display: flex;
-  gap: 0.75rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
-}
-.event-schedule-time {
-  font-weight: 700;
-  min-width: 4rem;
-  color: var(--primary-strong);
-}
-.event-action {
-  margin-top: 1.5rem;
+.event-hero { position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: var(--radius); background: var(--media-tint); }
+.event-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.event-hero-empty { aspect-ratio: auto; height: 72px; }
+.event-detail .p60-head { margin-block: 1.5rem; }
+.event-facts { display: grid; gap: 1rem; margin-block: 1.25rem; }
+.event-facts dt { color: var(--muted); font-size: .875rem; }
+.event-facts dd { margin: .2rem 0 0; font-weight: 600; }
+.event-tags, .event-tools { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+.event-tag { border-radius: var(--radius-sm); padding: .25rem .75rem; background: var(--bg-tint); }
+.event-detail-columns { display: grid; gap: 1.5rem; align-items: start; }
+.event-story { min-width: 0; max-width: 68ch; overflow-wrap: anywhere; }
+.event-booking-box { display: grid; gap: .8rem; justify-items: start; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.event-booking-box > * { margin: 0; }
+.event-booking-box ul { list-style: none; margin: 0; padding: 0; width: 100%; }
+.event-booking-box li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .45rem; border-bottom: 1px solid var(--line); }
+.event-booking-box > .button { justify-self: stretch; text-align: center; }
+.event-tools { font-size: .9rem; }
+.event-tools button:disabled { cursor: not-allowed; opacity: .6; text-decoration: none; }
+.event-tools button { background: none; padding: 0; border: 0; color: var(--primary-strong); font: inherit; text-decoration: underline; cursor: pointer; }
+.event-share-notice:empty { position: absolute; }
+.event-schedule h2 { font-size: 1.3rem; }
+.event-schedule ol { padding: 0; list-style: none; }
+.event-schedule li { display: grid; grid-template-columns: minmax(4rem, 24%) 1fr; gap: 1.5rem; }
+.event-schedule li > span { padding-block: .55rem; }
+.event-schedule li > span + span { position: relative; padding-inline-start: 1rem; border-inline-start: 1px solid var(--line-strong); }
+.event-schedule li > span + span::before { content: ''; position: absolute; inset-inline-start: -.24rem; top: 1.15rem; width: .45rem; height: .45rem; border-radius: 50%; background: var(--primary); }
+.event-schedule-time { color: var(--muted); }
+.event-action { margin-block-start: 2rem; }
+#book, #book h2 { scroll-margin-top: 7rem; }
+.event-booking-bar { position: fixed; bottom: 0; inset-inline: 0; z-index: 8; display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+.event-booking-bar > div { display: grid; gap: .2rem; }
+body:has(.consent-layer, input:focus, textarea:focus, select:focus, [contenteditable=true]:focus) .event-booking-bar { display: none; }
+@media (max-width: 959px) { body:has(.event-booking-bar) { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); } }
+@media (min-width: 960px) {
+  .event-hero { aspect-ratio: 21/9; }
+  .event-hero-empty { aspect-ratio: auto; height: 96px; }
+  .event-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .event-detail-columns { grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem); gap: 2rem; }
+  .event-story { grid-column: 1; grid-row: 1; }
+  .event-booking-box { grid-column: 2; grid-row: 1; position: sticky; top: 6rem; }
+  .event-booking-bar { display: none; }
 }
 .event-register-card {
   border: 1px solid var(--line);
@@ -2800,6 +2757,17 @@ html:has(.donation-giftaid-dialog[open]) { overflow: hidden; }
   background: var(--surface);
   max-width: 460px;
 }
+.event-payment-card { display: grid; gap: 1rem; }
+.event-payment-card p, .event-payment-card h2, .event-payment-card h3 { margin: 0; }
+.event-payment-summary { display: grid; gap: .5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.event-payment-summary ul { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.event-payment-summary li { display: flex; justify-content: space-between; gap: .75rem; overflow-wrap: anywhere; }
+.event-payment-summary li > span:last-child { font-variant-numeric: tabular-nums; }
+.event-payment-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.event-payment-check-status { flex-basis: 100%; min-height: 1lh; }
+@media (max-width: 480px) { .event-payment-actions { display: grid; } }
+.event-payment-reference { font-size: .875rem; overflow-wrap: anywhere; }
+
 .event-register-card > h2 {
   margin: 0;
   font-size: 1.3rem;
@@ -5647,3 +5615,43 @@ html:has(.donation-giftaid-dialog[open]) { overflow: hidden; }
 
 /* A template's inline-flex/block styling must not defeat an editor-hidden onward link. */
 [data-p60-collection-link][hidden] { display: none !important; }
+
+.event-register-card.event-checkout { width: 100%; max-width: 70rem; margin-inline: auto; padding: clamp(1rem, 3vw, 2.25rem); min-width: 0; }
+.event-checkout > h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+.event-receipt-email { overflow-wrap: anywhere; }
+.event-checkout h3 { font-size: 1.15rem; line-height: 1.4; }
+.event-checkout-form { display: grid; gap: 1rem; min-width: 0; }
+.event-checkout-submit { display: grid; justify-items: start; gap: .75rem; }
+@media (min-width: 56rem) {
+  .event-checkout-form { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); }
+  .event-checkout-submit { grid-column: 1 / -1; padding-top: 1rem; border-top: 1px solid var(--line); }
+}
+.event-checkout fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }
+.event-checkout legend { font-size: 1.125rem; font-weight: 700; margin-bottom: 1rem; }
+.event-checkout-section { margin: 1.25rem 0; }
+.event-checkout-option { display: flex; align-items: start; justify-content: space-between; gap: 1.5rem; padding: 1rem 0; border-top: 1px solid var(--border, #ddd); }
+.event-checkout-option p { margin: .4rem 0; }
+.event-checkout-option [role="group"] { display: flex; flex-shrink: 0; gap: .65rem; align-items: center; }
+.event-checkout-option [role="group"] .button { padding: .4rem; min-width: 2.75rem; min-height: 2.75rem; }
+.event-checkout-option output { min-width: 1.5rem; text-align: center; font-weight: 700; }
+.event-checkout label { display: block; margin: .75rem 0; }
+.event-checkout label > input:not([type="checkbox"]), .event-checkout label > select { display: block; width: 100%; margin-top: .35rem; }
+.event-checkout input[type="checkbox"] { width: auto; margin-right: .45rem; }
+.event-checkout .event-payment-card { max-width: none; padding: 0; border: 0; box-shadow: none; }
+@media (max-width: 520px) { .event-checkout-option { flex-direction: column; gap: .6rem; } }
+
+/* Embedded success tickets keep a scannable size inside every template's checkout card. */
+.event-checkout .event-ticket-paper { margin-top: 1.5rem; overflow-wrap: anywhere; }
+.event-checkout .event-ticket-paper h2 { font-size: 1.125rem; line-height: 1.35; }
+.event-checkout .event-ticket-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+.event-checkout .event-ticket-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-block: 1rem; border-block: 1px solid var(--border); }
+.event-checkout .event-ticket-identity > div { flex: 1 1 12rem; }
+.event-checkout .event-ticket-qr { display: block; width: 12rem; max-width: 100%; height: auto; flex: 0 0 auto; }
+.event-checkout .event-ticket-print-url { display: none; }
+.event-checkout .event-ticket-tools { margin-block: 1.5rem; }
+@media print {
+  .event-checkout > :not(.event-ticket-paper) { display: none !important; }
+  .event-checkout .event-ticket-identity { break-inside: avoid; }
+  .event-checkout .event-ticket-qr { width: 40mm; }
+  .event-checkout .event-ticket-print-url { display: inline; }
+}

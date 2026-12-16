@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Liquid } from 'liquidjs';
+import { localizedEventStatus } from '../engine/locale.mjs';
 import { CONTENT_SLOT, configureDialect, splitIslandParts } from '../engine/dialect.mjs';
 import { LIQUID_BUDGETS } from '../engine/budgets.mjs';
 import { inertInlineCss } from '../engine/inline-style.mjs';
@@ -186,10 +187,10 @@ function eventsListingSkeleton(fx = STUDIO_FX) {
     <div class="event-grid">${events.map((e) => `
       <article class="event-card">
         <div class="event-card-body">
-          <span class="event-card-mode">${escapeHtml(e.registrationMode ?? 'INFO')}</span>
+          ${e.statusLabel ? `<span class="event-card-mode">${escapeHtml(e.statusLabel)}</span>` : ''}
           <h3>${escapeHtml(e.name)}</h3>
           <p class="event-card-when">${escapeHtml(e.venueName ?? (e.online ? 'Online' : ''))}</p>
-          <span class="event-action">${e.registrationMode === 'TICKETED' ? 'Get tickets' : 'View event'}</span>
+          <span class="event-action">${e.registrationMode === 'TICKETED' && e.onSale && !e.soldOut ? 'Get tickets' : 'Event details'}</span>
         </div>
       </article>`).join('')}</div>
   </div></section>`;
@@ -430,6 +431,9 @@ export async function renderStudioPreview(files, options = {}) {
   const listingFixture = contextContract.fixtures.pages?.[surface]?.collection;
   if (listingFixture && site.content[surface] && !Object.hasOwn(options.previewContent ?? {}, surface)) {
     site.content[surface] = resolveFixtureArt(structuredClone(listingFixture), artOptions ?? {});
+  }
+  for (const event of site.content.events.items) {
+    if (event.statusLabel) event.statusLabel = localizedEventStatus(event.statusLabel, site.locale.code);
   }
   if (!options.previewContent?.actions) site.actions = { header: actions.header, hero: actions.hero, widget: actions.widget ?? 'none' };
   const brand = site.brand;

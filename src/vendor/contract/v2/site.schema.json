@@ -457,6 +457,9 @@
                   "soldOut": {
                     "type": "boolean"
                   },
+                  "statusLabel": {
+                    "type": "string"
+                  },
                   "priceFrom": {
                     "type": [
                       "number",

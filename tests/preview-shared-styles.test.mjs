@@ -21,7 +21,7 @@ test('preview chrome and map copy preserve theme contrast without opacity reduct
 });
 
 test('preview styles target the accessible live event and donation heading hierarchy', () => {
-  assert.equal(rule('.event-card-body h2').getPropertyValue('font-size'), '1.15rem');
+  assert.equal(rule('.event-card-body h2').getPropertyValue('font-size'), '1.25rem');
   assert.equal(rule('.event-schedule h2').getPropertyValue('font-size'), '1.3rem');
   assert.equal(rule('.event-register-card > h2').getPropertyValue('font-size'), '1.3rem');
   assert.equal(rule('.donate-success h2').getPropertyValue('font-size'), '1.5rem');
